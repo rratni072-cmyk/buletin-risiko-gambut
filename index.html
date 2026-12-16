@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Peringatan Dini Kebakaran Gambut – Sabangau</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>🔥 Peringatan Dini Kebakaran Gambut</h1>
+        <p>Data sensor harian Sabangau (192 hari) → imputasi → proyeksi 4 hari → kelas risiko</p>
+        <p class="warn">Aplikasi pembelajaran (UAS).</p>
+    </header>
+    <nav id="tabs">
+        <button data-t="bul" class="on">Buletin Mingguan</button><button data-t="data">Data &amp;
+            Imputasi</button><button data-t="eval">Evaluasi</button>
+        <button data-t="proj">Proyeksi</button><button data-t="risk">Risiko</button><button
+            data-t="meto">Metodologi</button>
+    </nav>
+    <main>
+        <section id="bul">
+            <div class="row noprint"><label>Pekan <select id="wk"></select></label>
+                <button id="print">🖨️ Cetak / Simpan PDF</button>
+            </div>
+            <p class="note noprint">Buletin dibuat otomatis dari data dan metode imputasi yang dipilih di tab Data. Klik
+                Cetak, lalu pilih “Simpan sebagai PDF”.</p>
+            <article id="bulletin" class="paper"></article>
+        </section>
+
+        <section id="data" hidden>
+            <div class="row">
+                <label>Variabel <select id="var"></select></label><label>Metode imputasi <select
+                        id="method"></select></label>
+            </div>
+            <div class="chart"><canvas id="cData"></canvas></div>
+            <p class="note">Garis biru = data asli (putus di titik hilang). Garis putus oranye = hasil imputasi. Titik
+                merah = nilai hasil imputasi. Garis merah putus (hanya WT) = ambang −0,4 m.</p>
+            <div class="tbl">
+                <table id="tData"></table>
+            </div>
+        </section>
+
+        <section id="eval" hidden>
+            <div class="row">
+                <label>Variabel <select id="evar"></select></label><label>Seed acak <input id="seed" type="number"
+                        value="42" min="1"></label>
+                <button id="rerun">Ulangi</button>
+            </div>
+            <h3>Satu percobaan (sembunyikan ±10% nilai diketahui)</h3>
+            <div class="tbl">
+                <table id="tE1"></table>
+            </div>
+            <h3>Rata-rata 200 percobaan acak</h3>
+            <div class="tbl">
+                <table id="tE2"></table>
+            </div>
+            <h3>Rata-rata 200 percobaan celah 3 hari berurutan</h3>
+            <div class="tbl">
+                <table id="tE3"></table>
+            </div>
+            <p id="rec" class="box"></p>
+            <p class="note">MAPE bernilai “—” bila ada nilai asli 0 (mis. curah hujan). Metode terbaik ditentukan dari
+                RMSE rata-rata.</p>
+        </section>
+
+        <section id="proj" hidden>
+            <div class="row"><label>Jumlah titik terakhir (N) <select id="N">
+                        <option>5</option>
+                        <option selected>7</option>
+                        <option>14</option>
+                    </select></label></div>
+            <div class="chart"><canvas id="cProj"></canvas></div>
+            <div id="projCards" class="cards"></div>
+            <p class="box"><b>Mengapa regresi linier N titik terakhir?</b> Horizon hanya 4 hari sehingga tren lokal
+                cukup didekati garis lurus; mudah dijelaskan dan dihitung di peramban. Kelemahan: tidak menangkap pola
+                musiman atau hujan mendadak, dan galat membesar pada hari ke-3 dan ke-4. SM diproyeksikan dengan cara
+                yang sama; curah hujan diasumsikan sama dengan rata-rata N hari terakhir.</p>
+        </section>
+
+        <section id="risk" hidden>
+            <div id="status" class="status"></div>
+            <h3>Sebaran kelas pada 192 hari</h3>
+            <div id="dist" class="dist"></div>
+            <h3>Aturan klasifikasi</h3>
+            <div class="tbl">
+                <table id="tRules"></table>
+            </div>
+            <p class="note">Aturan tambahan: bila kelembapan tanah (SM) &lt; 50 dan curah hujan &lt; 0,01, kelas
+                dinaikkan satu tingkat (maksimum Ekstrem). Defisit = −0,4 − WT, yaitu berapa meter muka air berada di
+                bawah ambang regulasi −0,4 m (PP No. 57/2016). Seluruh data berada di bawah ambang, sehingga tingkat
+                keparahan dibedakan oleh besar defisit.</p>
+        </section>
+
+        <section id="meto" hidden class="box"></section>
+    </main>
+    <footer>Dibuat untuk UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda · Chart.js (MIT)</footer>
+    <script src="vendor/chart.umd.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
