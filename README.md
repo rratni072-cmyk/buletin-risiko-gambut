@@ -1,12 +1,11 @@
 # Buletin Risiko Gambut Mingguan
-UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda
+UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda  
 Nama: Ratni · NIM: H243600307
 
-**Aplikasi:** [URL Vercel] · **Konsep:** 7 – Buletin Risiko Mingguan
+**Aplikasi:** https://buletin-risiko-gambut.vercel.app/ · **Konsep:** 7 – Buletin Risiko Mingguan
 
 ## Cara menjalankan
-[HTML murni: buka index.html, atau `npx serve .`]
-[Vite: `npm install` lalu `npm run dev`]
+Jalankan `npx serve .` di folder proyek, lalu buka alamat yang tampil (atau gunakan Live Server di VS Code).
 
 ## Tangkapan layar
 ![Data dan imputasi](screenshots/data.png)
@@ -18,6 +17,7 @@ Nama: Ratni · NIM: H243600307
 ![Klasifikasi risiko](screenshots/risiko.png)
 
 ![Buletin](screenshots/buletin.png)
+
 ## Ringkasan satu halaman
 **Imputasi terbaik:** interpolasi linier. Rata-rata 200 percobaan acak (WT):
 RMSE 0,0272 m, MAPE 1,82% (spline 0,0307 / 2,25%; rata-rata bergerak 0,0392 / 3,41%).
@@ -38,4 +38,5 @@ tanpa tanggal kalender. Bukan alat peringatan resmi.
 - Syam'ani (2025), ULM Press
 - PP No. 57 Tahun 2016
 - Chart.js 4.4.1 (MIT)
+- Dataset 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah (CSV), dibagikan dosen
 - Alat bantu AI: Claude (Anthropic), sesuai ketentuan teknis butir 7
